@@ -1,0 +1,196 @@
+/* Ensemble AI Lab — Premium AI Analytics дизайн жүйесі.
+   Түс токендері (--bg, --surface, --text, ...) app.py ішінде тақырыпқа қарай :root-қа беріледі. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+
+html, body, .stApp, [data-testid="stSidebar"], button, input, textarea, select {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.stApp {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, var(--glow-2), transparent 60%),
+    var(--bg);
+  color: var(--text);
+}
+.stApp p, .stApp li, .stApp label, .stApp span, .stMarkdown, .stCaption { color: var(--text); }
+.stApp h1, .stApp h2, .stApp h3, .stApp h4 { color: var(--text); letter-spacing: -0.02em; }
+[data-testid="stCaptionContainer"], .stCaption, small { color: var(--muted) !important; }
+
+.block-container { padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1400px; }
+
+/* ---------- Sidebar ---------- */
+[data-testid="stSidebar"] {
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+}
+[data-testid="stSidebar"] [role="radiogroup"] label {
+  padding: 0.45rem 0.6rem; border-radius: 10px; margin-bottom: 2px;
+  transition: background 0.15s ease;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover { background: var(--hover); }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+  background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent);
+}
+[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child { display: none; }
+
+.brand { display: flex; align-items: center; gap: 0.7rem; margin: 0.2rem 0 1.2rem; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--violet));
+  color: #fff; font-weight: 800; font-size: 0.95rem; letter-spacing: -0.04em;
+  box-shadow: 0 6px 18px var(--accent-shadow);
+}
+.brand-name { font-weight: 800; font-size: 1.05rem; line-height: 1.1; color: var(--text); }
+.brand-sub { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ---------- Buttons ---------- */
+.stButton > button, [data-testid="stDownloadButton"] button, [data-testid="stFormSubmitButton"] button {
+  border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.stButton > button:hover, [data-testid="stDownloadButton"] button:hover,
+[data-testid="stFormSubmitButton"] button:hover {
+  border-color: var(--accent); color: var(--text); transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--accent-shadow);
+}
+.stButton > button[kind="primary"], [data-testid="stFormSubmitButton"] button[kind="primary"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: none; color: #fff;
+}
+.stButton > button[kind="primary"] p, [data-testid="stFormSubmitButton"] button[kind="primary"] p { color: #fff; }
+
+/* ---------- Inputs (light mode overrides) ---------- */
+[data-baseweb="select"] > div, [data-baseweb="input"] > div, .stNumberInput input, .stTextInput input {
+  background: var(--surface) !important; color: var(--text) !important; border-color: var(--border) !important;
+}
+[data-baseweb="popover"] ul, [data-baseweb="menu"] { background: var(--surface) !important; }
+[data-baseweb="popover"] li { color: var(--text) !important; }
+[data-testid="stExpander"] details { border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+[data-testid="stForm"] { border: 1px solid var(--border); border-radius: 16px; background: var(--surface-2); }
+
+/* ---------- Tabs ---------- */
+.stTabs [data-baseweb="tab-list"] { gap: 4px; border-bottom: 1px solid var(--border); }
+.stTabs [data-baseweb="tab"] {
+  border-radius: 10px 10px 0 0; padding: 0.55rem 1rem; color: var(--muted);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.stTabs [data-baseweb="tab"]:hover { color: var(--text); background: var(--hover); }
+.stTabs [aria-selected="true"] { color: var(--text) !important; }
+.stTabs [data-baseweb="tab-highlight"] { background: var(--accent); }
+
+/* ---------- Page header ---------- */
+.page-head { margin-bottom: 1.4rem; animation: fadeUp 0.35s ease both; }
+.eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); }
+.page-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin: 0.2rem 0 0.35rem; color: var(--text); }
+.page-sub { color: var(--muted); max-width: 820px; font-size: 0.98rem; line-height: 1.55; }
+
+.section-title { font-size: 1.12rem; font-weight: 700; margin: 1.6rem 0 0.2rem; color: var(--text); }
+.section-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.8rem; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 1.1rem 1.2rem; box-shadow: var(--shadow); height: 100%;
+  animation: fadeUp 0.4s ease both;
+}
+.kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.kpi-value { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin: 0.25rem 0; color: var(--text);
+  font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi-value.sm { font-size: 1.35rem; }
+.kpi-hint { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+.kpi-delta { font-size: 0.8rem; font-weight: 600; margin-top: 0.35rem; }
+.kpi-delta.good { color: var(--good); } .kpi-delta.bad { color: var(--bad); } .kpi-delta.flat { color: var(--muted); }
+.kpi-accent { border-top: 3px solid var(--accent); }
+.kpi-accent.violet { border-top-color: var(--violet); }
+.kpi-accent.cyan { border-top-color: var(--accent-2); }
+.kpi-accent.good { border-top-color: var(--good); }
+
+.method-card h4 { margin: 0.4rem 0 0.3rem; font-size: 1.02rem; }
+.method-card p { color: var(--muted) !important; font-size: 0.88rem; line-height: 1.5; margin: 0; }
+.tag {
+  display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-text); letter-spacing: 0.03em;
+}
+.tag.muted { background: var(--hover); color: var(--muted); }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.82rem; color: var(--muted); }
+
+/* ---------- Hero / Banner ---------- */
+.hero {
+  border-radius: 20px; padding: 1.8rem 2rem; border: 1px solid var(--border);
+  background: linear-gradient(120deg, var(--hero-1), var(--hero-2)); box-shadow: var(--shadow);
+  animation: fadeUp 0.4s ease both;
+}
+.hero h1 { font-size: 2.3rem; font-weight: 800; margin: 0.3rem 0 0.4rem; letter-spacing: -0.035em; color: var(--text); }
+.hero p { color: var(--muted) !important; max-width: 760px; line-height: 1.6; }
+
+.banner {
+  display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;
+  border-radius: 16px; padding: 1rem 1.3rem; margin-bottom: 1rem;
+  background: linear-gradient(120deg, var(--hero-1), var(--hero-2)); border: 1px solid var(--border);
+  animation: fadeUp 0.35s ease both;
+}
+.banner .status { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--text); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 4px var(--good-soft); }
+.banner .meta { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+.banner .meta div { font-size: 0.78rem; color: var(--muted); }
+.banner .meta b { display: block; font-size: 0.95rem; color: var(--text); font-weight: 700; }
+.banner .note { flex-basis: 100%; font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.7rem; }
+
+/* ---------- Ranking table ---------- */
+.rank-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.rank-table th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--muted); padding: 0.7rem 0.9rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.rank-table td { padding: 0.72rem 0.9rem; border-bottom: 1px solid var(--border); color: var(--text);
+  font-variant-numeric: tabular-nums; }
+.rank-table tr:last-child td { border-bottom: none; }
+.rank-table tbody tr { transition: background 0.12s ease; }
+.rank-table tbody tr:hover { background: var(--hover); }
+.rank-table tr.best td { background: var(--accent-soft); }
+.rank-table td.num { text-align: right; } .rank-table th.num { text-align: right; }
+.rank-pos { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px;
+  background: var(--hover); font-weight: 700; font-size: 0.82rem; }
+.best .rank-pos { background: var(--accent); color: #fff; }
+.table-wrap { overflow-x: auto; }
+
+/* ---------- Empty state ---------- */
+.empty {
+  text-align: center; padding: 2.6rem 1.5rem; border: 1px dashed var(--border-strong); border-radius: 18px;
+  background: var(--surface-2); animation: fadeUp 0.35s ease both;
+}
+.empty .icon { font-size: 2rem; margin-bottom: 0.4rem; opacity: 0.8; }
+.empty h3 { margin: 0.2rem 0; font-size: 1.15rem; }
+.empty p { color: var(--muted) !important; max-width: 520px; margin: 0.3rem auto 0; }
+
+/* ---------- Insights ---------- */
+.insights { border-radius: 18px; padding: 1.3rem 1.5rem; border: 1px solid var(--border);
+  background: linear-gradient(160deg, var(--surface), var(--surface-2)); box-shadow: var(--shadow); }
+.insights .head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+.insights .spark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--accent)); font-size: 0.95rem; }
+.insights h5 { margin: 1rem 0 0.35rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-2); }
+.insights ul { margin: 0; padding-left: 1.1rem; }
+.insights li { margin-bottom: 0.35rem; line-height: 1.55; font-size: 0.92rem; }
+.insights b { color: var(--text); }
+
+.callout { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 0.75rem 1rem;
+  border-radius: 0 10px 10px 0; font-size: 0.88rem; color: var(--text); margin: 0.6rem 0 1rem; }
+.callout.info { border-left-color: var(--accent); background: var(--accent-soft); }
+
+[data-testid="stDataFrame"] { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+[data-testid="stProgress"] > div > div > div > div { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+hr { border-color: var(--border) !important; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .hero { padding: 1.3rem; } .hero h1 { font-size: 1.7rem; }
+  .page-title { font-size: 1.55rem; } .kpi-value { font-size: 1.6rem; }
+  .banner .meta { gap: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
